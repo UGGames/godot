@@ -50,6 +50,7 @@
 #import <CoreText/CoreText.h>
 #import <UIKit/UIKit.h>
 #import <dlfcn.h>
+#include <iterator>
 #include <sys/sysctl.h>
 
 #if defined(RD_ENABLED)
