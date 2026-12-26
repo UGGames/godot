@@ -45,6 +45,10 @@ void initialize_basis_universal_module(ModuleInitializationLevel p_level) {
 	GLOBAL_DEF(PropertyInfo(Variant::INT, "rendering/textures/basis_universal/rdo_dict_size", PROPERTY_HINT_RANGE, "64,65536,1"), 1024);
 	GLOBAL_DEF(PropertyInfo(Variant::BOOL, "rendering/textures/basis_universal/zstd_supercompression"), true);
 	GLOBAL_DEF(PropertyInfo(Variant::INT, "rendering/textures/basis_universal/zstd_supercompression_level"), 6);
+	// UG (Atlas, 2026-12-25): encode imported Basis Universal textures as ETC1S instead of UASTC: 3-8x smaller
+	// packages for UI art, same GPU formats after transcoding (any 4.6 runtime reads them unchanged).
+	GLOBAL_DEF(PropertyInfo(Variant::BOOL, "rendering/textures/basis_universal/etc1s"), false);
+	GLOBAL_DEF(PropertyInfo(Variant::INT, "rendering/textures/basis_universal/etc1s_quality_level", PROPERTY_HINT_RANGE, "1,255,1"), 255);
 
 	Image::basis_universal_packer = basis_universal_packer;
 #endif

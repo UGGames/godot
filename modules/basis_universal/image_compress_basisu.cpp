@@ -112,11 +112,17 @@ Vector<uint8_t> basis_universal_packer(const Ref<Image> &p_image, Image::UsedCha
 
 	basisu::basis_compressor_params params;
 
-	params.m_uastc = true;
+	const bool etc1s = GLOBAL_GET_CACHED(bool, "rendering/textures/basis_universal/etc1s") && image->get_format() <= Image::FORMAT_RGBA8;
+	params.m_uastc = !etc1s;
+	if (etc1s) {
+		// UG: ETC1S (BasisLZ). Perceptual error metric: Godot's colour textures hold sRGB texels.
+		params.m_etc1s_quality_level = GLOBAL_GET_CACHED(int, "rendering/textures/basis_universal/etc1s_quality_level");
+		params.m_perceptual = true;
+	}
 	params.m_pack_uastc_ldr_4x4_flags &= ~basisu::cPackUASTCLevelMask;
 	params.m_pack_uastc_ldr_4x4_flags |= p_basisu_params.uastc_level;
 
-	params.m_rdo_uastc_ldr_4x4 = p_basisu_params.rdo_quality_loss >= 0.01;
+	params.m_rdo_uastc_ldr_4x4 = !etc1s && p_basisu_params.rdo_quality_loss >= 0.01;
 	params.m_rdo_uastc_ldr_4x4_quality_scalar = p_basisu_params.rdo_quality_loss;
 	params.m_rdo_uastc_ldr_4x4_dict_size = rdo_dict_size;
 
